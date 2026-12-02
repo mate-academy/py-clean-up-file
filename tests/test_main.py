@@ -37,3 +37,21 @@ def test_clean_up_file_constructor():
 def test_clean_up_file_enter_method():
     clean_up = CleanUpFile(filename)
     assert clean_up.__enter__() == clean_up, "__enter__ should return class instance"
+
+
+def test_missing_file_is_safe(tmp_path):
+    path = tmp_path / "missing.txt"
+    with CleanUpFile(path):
+        pass
+
+    assert not path.exists()
+
+
+def test_cleanup_preserves_exception(tmp_path):
+    path = tmp_path / "file.txt"
+    with pytest.raises(ValueError, match="test error"):
+        with CleanUpFile(path):
+            path.write_text("Test data", encoding="utf-8")
+            raise ValueError("test error")
+
+    assert not path.exists()
