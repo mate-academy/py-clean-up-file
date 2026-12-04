@@ -3,7 +3,7 @@ from types import TracebackType
 
 
 class CleanUpFile:
-    def __init__(self, filename) -> None:
+    def __init__(self, filename: str) -> None:
         self.filename = filename
 
     def __enter__(self) -> CleanUpFile:
@@ -11,9 +11,9 @@ class CleanUpFile:
 
     def __exit__(
             self,
-            exc_type:type[BaseException] | None,
-            exc_val:BaseException | None,
-            exc_tb:TracebackType | None
+            exc_type: type[BaseException] | None,
+            exc_val: BaseException | None,
+            exc_tb: TracebackType | None
     ) -> None:
         if os.path.exists(self.filename):
             os.remove(self.filename)
