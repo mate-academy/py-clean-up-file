@@ -1,5 +1,6 @@
 import os
 
+
 class CleanUpFile:
     def __init__(self, filename: str) -> None:
         self.filename = filename
@@ -9,9 +10,9 @@ class CleanUpFile:
 
     def __exit__(
         self,
-        exc_type,
-        exc_value,
-        traceback,
+        exc_type: type | None,
+        exc_value: BaseException | None,
+        traceback: object | None,
     ) -> None:
         if os.path.exists(self.filename):
             os.remove(self.filename)
