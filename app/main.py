@@ -1,3 +1,6 @@
+import os
+
+
 class CleanUpFile:
     def __init__(self, filename):
         self.filename = filename
@@ -6,5 +9,5 @@ class CleanUpFile:
         return self
 
     def __exit__(self, exc_type, exc_value, traceback):
-        if os.path.isfile(self.filename):
+        if os.path.exists(self.filename):
             os.remove(self.filename)
